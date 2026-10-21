@@ -1,5 +1,5 @@
 """
-__init__.py
+mmd_tools_tweaks/__init__.py
 """
 
 import builtins
@@ -7,12 +7,12 @@ from . import tw
 
 
 def register():
-    # インタラクティブコンソールの名前空間に追加
-    # print("registerです")
-    builtins.tw = tw
+    # Add to interactive console namespace
+    builtins.tw = tw  # pyright: ignore[reportAttributeAccessIssue]
+    print("[MMD Tools Tweaks] 'tw' added to global namespace.")
 
 
 def unregister():
-    # print("unregisterです")
-    if hasattr(builtins, "tw"):
-        del builtins.tw
+    if hasattr(builtins, "homology"):
+        del builtins.tw  # pyright: ignore[reportAttributeAccessIssue]
+        print("[MMD Tools Tweaks] 'tw' deleted from global namespace.")
